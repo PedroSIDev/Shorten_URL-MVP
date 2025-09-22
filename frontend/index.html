@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Encurtador de URL</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>Encurtador de URL</h1>
+      <p class="muted">
+        Backend esperado: POST /api/shorten (JSON) • GET /:shortUrl
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <form id="shorten-form">
+          <label for="url">Cole a URL original</label>
+          <div class="input-row">
+            <input
+              id="url"
+              name="url"
+              type="url"
+              placeholder="https://exemplo.com/minha/pagina"
+              required
+            />
+            <button id="shorten-btn" type="submit">Encurtar</button>
+          </div>
+          <details class="settings">
+            <summary>Configurar API (opcional)</summary>
+            <div class="settings-grid">
+              <label for="apiBase">Base da API</label>
+              <input
+                id="apiBase"
+                name="apiBase"
+                type="url"
+                placeholder="http://localhost:3000"
+              />
+              <small class="muted"
+                >Dica: você também pode passar ?api=http://host:porta na URL
+                desta página.</small
+              >
+            </div>
+          </details>
+        </form>
+
+        <div id="result" class="result hidden" aria-live="polite"></div>
+        <div id="message" class="message" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Histórico local</h2>
+          <button id="clear-history" class="linklike" type="button">
+            Limpar
+          </button>
+        </div>
+        <ul id="history" class="history"></ul>
+      </section>
+    </main>
+
+    <footer class="container muted">
+      <p>
+        Dica: Abra com “?api=http://localhost:3000” se necessário. Este frontend
+        é estático e usa apenas HTML/CSS/JS.
+      </p>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
